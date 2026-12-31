@@ -2,6 +2,9 @@
 
 A Connect IQ app showing the air quality near you in Armenia, from [airquality.am](https://airquality.am).
 
+> **This is an unofficial app.** I don't own airquality.am and I'm not affiliated with or endorsed by it.
+> The air quality data, the airquality.am name and the logo used in the app icon belong to their owners.
+
 - **Main screen:** a gauge with the AQI, weighted by distance over up to five stations within 2 km.
 - **Details** and **nearby stations** screens.
 - A watch face field (complication), refreshed in the background every 30 minutes.
