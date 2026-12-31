@@ -1,0 +1,8 @@
+*.der
+*.pem
+developer_key*
+bin/
+*.prg
+*.prg.debug.xml
+__pycache__/
+.DS_Store
