@@ -1,0 +1,13 @@
+<resources>
+    <strings>
+        <string id="AppName">AQ Spike</string>
+        <string id="AqiLong">AQI</string>
+        <string id="AqiShort">AQI</string>
+    </strings>
+    <jsonData id="Stations" filename="../../resources/stations.json" scope="background"/>
+    <complications>
+        <complication id="0" access="public" longLabel="@Strings.AqiLong" shortLabel="@Strings.AqiShort" icon="@Drawables.AqiIcon">
+            <faceIt defaultText="@Strings.AqiLong"/>
+        </complication>
+    </complications>
+</resources>
