@@ -70,9 +70,17 @@ class SpikeView extends WatchUi.View {
         } else {
             lines = ["4/4 Armenian", "Օդի որակը", "Անառողջ", "5 կայան · 0,7 կմ", "Բարի Չափավոր"];
         }
+        var vector = page == 3 ? Graphics.getVectorFont({ :face => ["NotoSansArmenianRegular"], :size => dc.getHeight() / 12 }) : null;
+        if (page == 3) {
+            lines.add(vector == null ? "no vector font" : "Վերջը: system");
+        }
         var y = dc.getHeight() * 0.18;
         for (var i = 0; i < lines.size(); i++) {
-            var font = page == 3 ? Graphics.FONT_MEDIUM : Graphics.FONT_XTINY;
+            var font = Graphics.FONT_XTINY;
+            if (page == 3) {
+                // The last line stays in the system font for comparison.
+                font = vector != null && i < lines.size() - 1 ? vector : Graphics.FONT_MEDIUM;
+            }
             dc.drawText(dc.getWidth() / 2, y, font, fit(dc, font, lines[i]), Graphics.TEXT_JUSTIFY_CENTER);
             y += dc.getFontHeight(font);
         }

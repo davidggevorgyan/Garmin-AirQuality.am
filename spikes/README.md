@@ -24,7 +24,7 @@ Keep the phone connected with Garmin Connect running. Open **AQ Spike**, then sw
 | Check | What to do | Pass |
 | --- | --- | --- |
 | 4. User-Agent | Page 1, after a few seconds | "App request agent" starts `GarminAirQuality/0.1` |
-| 3. Armenian | Page 4 | Letters are readable, no boxes or gaps |
+| 3. Armenian | Page 4 | Letters are readable, no boxes or gaps. The last line uses the system font, for comparison |
 | 2. Complication | Back to the watch face, put `AQI` from AQ Spike in a Fenix8 V3 App field, wait 10 minutes | The field changes from 99 to a number from 100 to 159, and tapping it opens the app |
 | 1. Background | Page 2, after waiting | "done" within 30 s, stations 8/8, agent starts `GarminAirQuality/0.1` |
 | 5. Weather location | Drive across town without opening the app or recording an activity. Within 30 minutes of arriving, open page 3 | The newest coordinates are close to where you are |
