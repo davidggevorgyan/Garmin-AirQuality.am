@@ -53,7 +53,13 @@ Armenian bitmap fonts for Venu 3, which has no Armenian watch font (needs Pillow
 python3 tools/gen_font.py NotoSansArmenian.ttf
 ```
 
+App icon (`resources/drawables/icon.svg`), made from the airquality.am logo:
+
+```bash
+python3 tools/gen_icon.py
+```
+
 ## Credits
 
-- Air quality data: [airquality.am](https://airquality.am).
+- Air quality data and the logo in the app icon: [airquality.am](https://airquality.am).
 - Noto Sans Armenian, under the SIL Open Font License (`OFL.txt` beside the fonts).
