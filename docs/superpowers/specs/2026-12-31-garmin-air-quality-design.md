@@ -80,6 +80,8 @@ Station names are requested from the matching API locale.
 - The app carries a list of station ids and coordinates, generated from
   `stations.json` by a script. The full response (192 KB) is too large to download
   on the watch. **New stations appear only after regenerating the list and reinstalling.**
+  Providers that never report an AQI (weather or radiation only) are left out, so they
+  don't use up download attempts.
 - **Location on open or manual refresh:** the app asks for a fresh GPS fix. Until it
   arrives, or if there is none (for example indoors), it uses the last known location.
 - **Location in the background:** the app does not switch GPS on. It takes the newer
