@@ -1,5 +1,6 @@
 import Toybox.Complications;
 import Toybox.Lang;
+import Toybox.System;
 import Toybox.Time;
 
 (:background)
@@ -16,9 +17,14 @@ module Publisher {
         if (!(Toybox has :Complications)) {
             return;
         }
-        Complications.updateComplication(0, {
-            :value => value(Store.result(), Time.now().value()),
-            :shortLabel => "AQI"
-        });
+        // The watch face field is optional, so failing to update it mustn't close the app.
+        try {
+            Complications.updateComplication(0, {
+                :value => value(Store.result(), Time.now().value()),
+                :shortLabel => "AQI"
+            });
+        } catch (e) {
+            System.println(e.getErrorMessage());
+        }
     }
 }

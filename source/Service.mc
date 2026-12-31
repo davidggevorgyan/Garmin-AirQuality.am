@@ -22,6 +22,11 @@ class Service extends System.ServiceDelegate {
     }
 
     function finish(result as Dictionary?) as Void {
+        // Some watches without watch face fields (FR645, FR935) can't write storage from
+        // the background, so there the app saves the result instead.
+        if (!(Toybox has :Complications)) {
+            Background.exit(result);
+        }
         if (result != null) {
             Store.saveResult(result);
         }

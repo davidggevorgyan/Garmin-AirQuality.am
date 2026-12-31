@@ -26,6 +26,13 @@ class AirQualityApp extends Application.AppBase {
         return [new Service()];
     }
 
+    function onBackgroundData(data) as Void {
+        if (data != null) {
+            Store.saveResult(data as Dictionary);
+            WatchUi.requestUpdate();
+        }
+    }
+
     function onStop(state) as Void {
         if (session != null) {
             session.stop();

@@ -115,6 +115,9 @@ Station names are requested from the matching API locale.
   `station/{id}.json` (about 600 bytes) one at a time, until it has five usable
   stations or has tried eight.
 - A background task refreshes every 30 minutes. Opening the app also refreshes.
+  Watches without watch face fields include some that can't save from the
+  background (Forerunner 645 and 935), so on all of them the background task hands
+  its result to the app to save.
 - **Manual refresh:** press Start or tap on the main screen, or choose "Refresh now"
   in the menu. It gets a new location, fetches the readings again and updates the
   watch face field. "Updating…" shows meanwhile, the old result stays visible, and
