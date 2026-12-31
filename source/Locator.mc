@@ -20,7 +20,7 @@ module Locator {
     function lastKnown() as Array? {
         var info = Position.getInfo();
         var gps = info == null ? null : degrees(info.position);
-        var current = Weather.getCurrentConditions();
+        var current = Toybox has :Weather ? Weather.getCurrentConditions() : null;
         var weather = current == null ? null : degrees(current.observationLocationPosition);
 
         if (gps != null && weather != null) {

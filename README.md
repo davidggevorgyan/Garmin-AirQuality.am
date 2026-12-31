@@ -13,10 +13,23 @@ Screenshots are from the Forerunner 970 simulator, set to a location far from Ar
 
 - **Main screen:** a gauge with the AQI, weighted by distance over up to five stations within 2 km.
 - **Details** and **nearby stations** screens.
-- A watch face field (complication), refreshed in the background every 30 minutes.
-- English, Russian and Armenian.
+- A watch face field (complication), refreshed in the background every 30 minutes, on watches that support it.
+- English (default), Russian and Armenian.
 
-Built for the Forerunner 970 and 965, fēnix 8, 8 Pro, 9 and 9 Pro, and Venu 3.
+## Supported watches
+
+- **Forerunner:** 55, 70, 165, 170, 245, 255, 265, 570, 645, 745, 935, 945, 955, 965, 970
+- **fēnix:** 6, 7, E, 8, 8 Pro, 9, 9 Pro
+- **Instinct 3:** AMOLED and Solar
+- **Venu:** 3, 3S
+
+The exact model ids are in [manifest.xml](manifest.xml). Only the Forerunner 970 has been
+tried on a real watch; the others are only built or run in the simulator.
+
+- fēnix 6 and Forerunner 55, 245, 645, 745, 935 and 945 have no watch face field.
+- On watches that give background tasks only 32 KB, details such as PM2.5 and temperature
+  appear only after the app itself refreshes.
+
 The design is in [docs/superpowers/specs](docs/superpowers/specs).
 
 ## Build
@@ -55,7 +68,7 @@ Station list (`resources/stations.json`):
 python3 tools/gen_stations.py
 ```
 
-Armenian bitmap fonts for Venu 3, which has no Armenian watch font (needs Pillow and
+Armenian bitmap fonts for watches with no Armenian watch font (needs Pillow and
 [Noto Sans Armenian](https://github.com/google/fonts/tree/main/ofl/notosansarmenian)):
 
 ```bash

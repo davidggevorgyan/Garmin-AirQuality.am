@@ -80,6 +80,11 @@ class PagerView extends WatchUi.View {
             line1 = Text.get(Locator.lastKnown() == null ? :checkGps : :checkPhone);
         }
 
+        if (Subscreen.window() != null) {
+            Subscreen.main(dc, aqi, title, line1, line2, position, station == null && mSession.isUpdating());
+            return;
+        }
+
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
         dc.clear();
         drawGauge(dc, position, live);
@@ -92,9 +97,9 @@ class PagerView extends WatchUi.View {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         Draw.centered(dc, 276, title, 40, true, 360);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        Draw.centered(dc, 324, line1, 28, false, 290);
+        Draw.centered(dc, 324, line1, 28, false, 320);
         dc.setColor(0xAAAAAA, Graphics.COLOR_TRANSPARENT);
-        Draw.centered(dc, 362, line2, 24, false, 320);
+        Draw.centered(dc, 362, line2, 24, false, 330);
         Draw.centered(dc, 414, "airquality.am", 24, true, 220);
     }
 
@@ -123,6 +128,14 @@ class PagerView extends WatchUi.View {
     }
 
     private function drawDetails(dc as Graphics.Dc, reading as Dictionary?) as Void {
+        if (Subscreen.window() != null) {
+            if (reading == null) {
+                Subscreen.details(dc, "--", Text.get(:noData), []);
+            } else {
+                Subscreen.details(dc, reading["aqi"].toString(), reading["name"], detailRows(reading));
+            }
+            return;
+        }
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
         dc.clear();
         dc.setColor(0xAAAAAA, Graphics.COLOR_TRANSPARENT);
@@ -144,7 +157,7 @@ class PagerView extends WatchUi.View {
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
             Draw.text(dc, 66, y, rows[i][0], 30, false, Graphics.TEXT_JUSTIFY_LEFT, 160);
             Draw.text(dc, 388, y, rows[i][1], 30, false, Graphics.TEXT_JUSTIFY_RIGHT, 160);
-            if (i < rows.size() - 1) {
+            if (i < rows.size() - 1 && Draw.scale(step) > 20) {
                 dc.setColor(0x555555, Graphics.COLOR_TRANSPARENT);
                 dc.drawLine(Draw.scale(66), Draw.scale(y + step / 2), Draw.scale(388), Draw.scale(y + step / 2));
             }
@@ -184,6 +197,12 @@ class PagerView extends WatchUi.View {
     }
 
     private function drawNearby(dc as Graphics.Dc, near as Array) as Void {
+        if (Subscreen.window() != null) {
+            Subscreen.nearby(dc, near);
+            return;
+        }
+        // The smallest screens only have room for one line per station.
+        var oneLine = Draw.scale(27) < 14;
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
         dc.clear();
         dc.setColor(0xAAAAAA, Graphics.COLOR_TRANSPARENT);
@@ -200,9 +219,11 @@ class PagerView extends WatchUi.View {
             dc.setColor(categoryTextColor(category), Graphics.COLOR_TRANSPARENT);
             Draw.text(dc, 97, top + 29, near[i]["aqi"].toString(), 30, true, Graphics.TEXT_JUSTIFY_CENTER, 74);
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-            Draw.text(dc, 150, top + 17, near[i]["name"], 26, false, Graphics.TEXT_JUSTIFY_LEFT, 260);
-            dc.setColor(0xAAAAAA, Graphics.COLOR_TRANSPARENT);
-            Draw.text(dc, 150, top + 44, Text.distance(near[i]["dist"]), 20, false, Graphics.TEXT_JUSTIFY_LEFT, 240);
+            Draw.text(dc, 150, top + (oneLine ? 29 : 17), near[i]["name"], 26, false, Graphics.TEXT_JUSTIFY_LEFT, 260);
+            if (!oneLine) {
+                dc.setColor(0xAAAAAA, Graphics.COLOR_TRANSPARENT);
+                Draw.text(dc, 150, top + 44, Text.distance(near[i]["dist"]), 20, false, Graphics.TEXT_JUSTIFY_LEFT, 240);
+            }
         }
     }
 }

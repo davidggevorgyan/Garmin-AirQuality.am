@@ -12,7 +12,16 @@ class Row extends WatchUi.CustomMenuItem {
     }
 
     function draw(dc as Graphics.Dc) as Void {
-        dc.setColor(isFocused() ? Graphics.COLOR_WHITE : 0xAAAAAA, Graphics.COLOR_TRANSPARENT);
+        var color = isFocused() ? Graphics.COLOR_WHITE : 0xAAAAAA;
+        // 1-bit screens have no grey, so the focused row is inverted there.
+        if (Subscreen.window() != null) {
+            color = isFocused() ? Graphics.COLOR_BLACK : Graphics.COLOR_WHITE;
+            if (isFocused()) {
+                dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_WHITE);
+                dc.fillRectangle(0, 0, dc.getWidth(), dc.getHeight());
+            }
+        }
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         var font = Draw.font(mText, Draw.scale(isFocused() ? 36 : 30), isFocused());
         var label = mText;
         while (label.length() > 1 && dc.getTextWidthInPixels(label, font) > dc.getWidth() * 0.8) {

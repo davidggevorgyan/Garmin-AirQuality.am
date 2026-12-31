@@ -1,0 +1,5 @@
+<fonts>
+    <font id="ArmenianLarge" filename="armenian_large.fnt" antialias="true"/>
+    <font id="ArmenianMedium" filename="armenian_medium.fnt" antialias="true"/>
+    <font id="ArmenianSmall" filename="armenian_small.fnt" antialias="true"/>
+</fonts>

@@ -18,12 +18,25 @@ Fenix8 V3 watch face opens the app when tapped. For personal use, installed over
 | Fenix 9 Pro (`fenix9pro43mm`, `fenix9pro47mm`, `fenix9pro51mm`) | AMOLED 416, 454, 466 | watch font |
 | Fenix 9 Pro Solar (`fenix9prosolar47mm`, `fenix9prosolar51mm`) | MIP 260, 280 | watch font |
 | Venu 3, 3S (`venu3`, `venu3s`) | AMOLED 454, 390 | font bundled with the app |
+| Forerunner 955, 570, 265, 170, 165, 70 | AMOLED and MIP | watch font |
+| Fenix 7 family | MIP 240–280 | font bundled with the app |
+| Fenix E (`fenixe`) | AMOLED 416 | watch font |
+| Fenix 6 family | MIP 240–280 | font bundled with the app |
+| Forerunner 55, 245, 255, 645, 745, 935, 945 | MIP 208–260 | font bundled with the app |
+| Instinct 3 AMOLED and Solar | AMOLED 390, 416; 1-bit 176 | font bundled with the app |
 
-All have round touch screens and the same app memory limits. Layout positions and
-sizes scale with the screen. MIP screens show 64 colours, so the AQI colours use
-the closest available shades. Venu 3 has no Up/Down buttons, so it relies on
-swipes and the menu button. The FR970 is the only one you can test on a real
-watch; the others are checked in the simulator.
+The exact build ids are in `manifest.xml`. Layout positions and sizes scale with
+the screen. MIP screens show 64 colours, so the AQI colours use the closest
+available shades; Instinct 3 Solar is black and white and shows the AQI in its
+round subscreen. Watches without touch or Up/Down buttons use whatever buttons or
+swipes they have. Watches without scalable fonts use the fixed system fonts.
+
+Fenix 6 and Forerunner 55, 245, 645, 745, 935 and 945 have no watch face field.
+Fenix 6, Forerunner 55, 245, 645, 935 and Instinct 3 Solar give background tasks
+only 32 KB, so results saved in the background there have no detail values.
+
+The FR970 is the only one you can test on a real watch; the others are checked in
+the simulator.
 
 ## Main number
 
@@ -77,9 +90,10 @@ colour. When the result is over 2 hours old, the field shows `--`.
 ## Languages
 
 English, Russian and Armenian, chosen in an in-app menu (hold Up):
-Automatic, English, Русский, Հայերեն. Automatic follows the watch and falls back
-to English. Armenian is not a watch language, so it is drawn with the watch's
-Armenian font, or on Venu 3 with a bundled open-licence Noto Sans Armenian font.
+Automatic, English, Русский, Հայերեն. English is the default until the user picks
+one. Automatic follows the watch and falls back to English. Armenian is not a watch
+language, so it is drawn with the watch's Armenian font, or with a bundled
+open-licence Noto Sans Armenian font on watches that have none.
 Station names are requested from the matching API locale.
 
 ## Data flow

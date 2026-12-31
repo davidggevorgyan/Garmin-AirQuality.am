@@ -15,7 +15,7 @@ module Store {
     // "auto", "en", "ru" or "hy"
     function language() as String {
         var value = Application.Storage.getValue("language") as String?;
-        return value == null ? "auto" : value;
+        return value == null ? "en" : value;
     }
 
     function saveLanguage(language as String) as Void {

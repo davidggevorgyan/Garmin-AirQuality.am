@@ -1,4 +1,4 @@
-"""Makes the bitmap Armenian fonts for Venu 3, which has no Armenian watch font.
+"""Makes the bitmap Armenian fonts for watches with no Armenian watch font.
 
 Needs Pillow, and Noto Sans Armenian (SIL Open Font License) from
 https://github.com/google/fonts/tree/main/ofl/notosansarmenian:
@@ -11,14 +11,19 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-# Pixel sizes matching Draw.armenian: large, medium, small.
-SIZES = {"fonts-venu3": (44, 30, 24), "fonts-venu3s": (38, 26, 21)}
+# Screen widths of the watches with no Armenian watch font.
+WIDTHS = (176, 208, 218, 240, 260, 280, 390, 416, 454)
+# Large, medium and small on a 454 px screen, matching Draw.armenian, and the smallest readable sizes.
+BASE_SIZES = (44, 30, 24)
+MIN_SIZES = (17, 13, 12)
+# 1-bit screens can't antialias.
+MONOCHROME = (176,)
 NAMES = ("Large", "Medium", "Small")
 CHARACTERS = [*range(0x20, 0x7F), *range(0x531, 0x557), *range(0x559, 0x58B), 0xAB, 0xBB, 0xB7, 0x2024, 0x2026]
 SHEET_WIDTH = 512
 
 
-def render(ttf, size, weight, folder, name):
+def render(ttf, size, weight, folder, name, smooth):
     font = ImageFont.truetype(ttf, size)
     font.set_variation_by_name(weight)
     missing = font.getmask(chr(0x10FFFF)).getbbox(), font.getlength(chr(0x10FFFF))
@@ -42,6 +47,8 @@ def render(ttf, size, weight, folder, name):
     for code, gx, gy, _, _, left, top, _ in glyphs:
         draw.text((gx - left, gy - top), chr(code), font=font, fill=255)
 
+    if not smooth:
+        sheet = sheet.point(lambda value: 255 if value > 110 else 0)
     stem = f"armenian_{name.lower()}"
     sheet.save(os.path.join(folder, stem + ".png"), optimize=True)
     with open(os.path.join(folder, stem + ".fnt"), "w") as out:
@@ -56,13 +63,16 @@ def render(ttf, size, weight, folder, name):
 
 
 def main(ttf):
-    for folder_name, sizes in SIZES.items():
-        folder = os.path.join(ROOT, folder_name)
+    for screen in WIDTHS:
+        folder = os.path.join(ROOT, "fonts-armenian", str(screen))
         os.makedirs(folder, exist_ok=True)
+        smooth = screen not in MONOCHROME
         entries = []
-        for name, size in zip(NAMES, sizes):
-            render(ttf, size, "Bold" if name == "Large" else "Regular", folder, name)
-            entries.append(f'    <font id="Armenian{name}" filename="armenian_{name.lower()}.fnt" antialias="true"/>')
+        for name, base, smallest in zip(NAMES, BASE_SIZES, MIN_SIZES):
+            size = max(round(base * screen / 454), smallest)
+            render(ttf, size, "Bold" if name == "Large" else "Regular", folder, name, smooth)
+            entries.append(f'    <font id="Armenian{name}" filename="armenian_{name.lower()}.fnt" '
+                           f'antialias="{str(smooth).lower()}"/>')
         with open(os.path.join(folder, "fonts.xml"), "w") as out:
             out.write("<fonts>\n" + "\n".join(entries) + "\n</fonts>\n")
 

@@ -7,6 +7,9 @@ import Toybox.Time;
 (:background)
 class Refresher {
     const MAX_REQUESTS = 8;
+    // Background runs on some watches only get 32 KB, too little to save every value.
+    const SMALL_MEMORY = 48000;
+    const DETAILS = ["pm25", "pm10", "temp", "hum", "pres", "wind", "windDir", "uv"];
 
     var busy = false;
     private var mIds = [];
@@ -43,11 +46,17 @@ class Refresher {
     function onStation(code as Number, data as Dictionary or String or Null) as Void {
         if (code == 200 && data instanceof Dictionary) {
             var reading = parse(data, mIds[mNext - 1][1]);
+            if (System.getSystemStats().totalMemory < SMALL_MEMORY) {
+                for (var i = 0; i < DETAILS.size(); i++) {
+                    reading.remove(DETAILS[i]);
+                }
+            }
             mReadings.add(reading);
             if (Calculator.isUsable(reading, Time.now().value())) {
                 mUsable++;
             }
         }
+        data = null;
         fetch();
     }
 
@@ -80,6 +89,8 @@ class Refresher {
         }
         busy = false;
         var result = Calculator.compute(mReadings, Time.now().value());
+        mReadings = [];
+        mIds = [];
         if (result != null) {
             result["lat"] = mLat;
             result["lon"] = mLon;

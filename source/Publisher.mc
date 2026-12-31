@@ -13,6 +13,9 @@ module Publisher {
     }
 
     function publish() as Void {
+        if (!(Toybox has :Complications)) {
+            return;
+        }
         Complications.updateComplication(0, {
             :value => value(Store.result(), Time.now().value()),
             :shortLabel => "AQI"

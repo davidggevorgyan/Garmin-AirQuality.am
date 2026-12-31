@@ -2,12 +2,74 @@ project.manifest = manifest.xml
 
 # Listed so the throwaway spikes app isn't built in.
 base.sourcePath = source
-base.resourcePath = resources
+base.resourcePath = resources;resources-complications
 
-# Venu 3 has no Armenian watch font, so it draws Armenian with a bundled bitmap font.
-base.excludeAnnotations = bitmapArmenian
+# By default text uses scalable watch fonts. Watches without an Armenian watch font get a
+# bundled bitmap font for their screen width; watches without scalable fonts use fixed ones.
+base.excludeAnnotations = bitmapArmenian;systemFonts
 
-venu3.excludeAnnotations = vectorArmenian
-venu3.resourcePath = $(venu3.resourcePath);fonts-venu3
-venu3s.excludeAnnotations = vectorArmenian
-venu3s.resourcePath = $(venu3s.resourcePath);fonts-venu3s
+venu3.excludeAnnotations = vectorArmenian;systemFonts
+venu3.resourcePath = $(venu3.resourcePath);fonts-armenian/454
+venu3s.excludeAnnotations = vectorArmenian;systemFonts
+venu3s.resourcePath = $(venu3s.resourcePath);fonts-armenian/390
+fenix7.excludeAnnotations = vectorArmenian;systemFonts
+fenix7.resourcePath = $(fenix7.resourcePath);fonts-armenian/260
+fenix7s.excludeAnnotations = vectorArmenian;systemFonts
+fenix7s.resourcePath = $(fenix7s.resourcePath);fonts-armenian/240
+fenix7x.excludeAnnotations = vectorArmenian;systemFonts
+fenix7x.resourcePath = $(fenix7x.resourcePath);fonts-armenian/280
+fenix7pro.excludeAnnotations = vectorArmenian;systemFonts
+fenix7pro.resourcePath = $(fenix7pro.resourcePath);fonts-armenian/260
+fenix7spro.excludeAnnotations = vectorArmenian;systemFonts
+fenix7spro.resourcePath = $(fenix7spro.resourcePath);fonts-armenian/240
+fenix7xpro.excludeAnnotations = vectorArmenian;systemFonts
+fenix7xpro.resourcePath = $(fenix7xpro.resourcePath);fonts-armenian/280
+fenix7pronowifi.excludeAnnotations = vectorArmenian;systemFonts
+fenix7pronowifi.resourcePath = $(fenix7pronowifi.resourcePath);fonts-armenian/260
+fenix7xpronowifi.excludeAnnotations = vectorArmenian;systemFonts
+fenix7xpronowifi.resourcePath = $(fenix7xpronowifi.resourcePath);fonts-armenian/280
+
+# These have no complications (watch face fields), so they leave resources-complications out.
+fenix6.excludeAnnotations = vectorArmenian;vectorFonts
+fenix6.resourcePath = resources;fonts-armenian/260
+fenix6s.excludeAnnotations = vectorArmenian;vectorFonts
+fenix6s.resourcePath = resources;fonts-armenian/240
+fenix6pro.excludeAnnotations = vectorArmenian;vectorFonts
+fenix6pro.resourcePath = resources;fonts-armenian/260
+fenix6spro.excludeAnnotations = vectorArmenian;vectorFonts
+fenix6spro.resourcePath = resources;fonts-armenian/240
+fenix6xpro.excludeAnnotations = vectorArmenian;vectorFonts
+fenix6xpro.resourcePath = resources;fonts-armenian/280
+fr55.excludeAnnotations = vectorArmenian;vectorFonts
+fr55.resourcePath = resources;fonts-armenian/208
+fr245.excludeAnnotations = vectorArmenian;vectorFonts
+fr245.resourcePath = resources;fonts-armenian/240
+fr245m.excludeAnnotations = vectorArmenian;vectorFonts
+fr245m.resourcePath = resources;fonts-armenian/240
+fr645.excludeAnnotations = vectorArmenian;vectorFonts
+fr645.resourcePath = resources;fonts-armenian/240
+fr645m.excludeAnnotations = vectorArmenian;vectorFonts
+fr645m.resourcePath = resources;fonts-armenian/240
+fr745.excludeAnnotations = vectorArmenian;vectorFonts
+fr745.resourcePath = resources;fonts-armenian/240
+fr935.excludeAnnotations = vectorArmenian;vectorFonts
+fr935.resourcePath = resources;fonts-armenian/240
+fr945.excludeAnnotations = vectorArmenian;vectorFonts
+fr945.resourcePath = resources;fonts-armenian/240
+fr945lte.excludeAnnotations = vectorArmenian;vectorFonts
+fr945lte.resourcePath = resources;fonts-armenian/240
+
+fr255.excludeAnnotations = vectorArmenian;vectorFonts
+fr255.resourcePath = $(fr255.resourcePath);fonts-armenian/260
+fr255m.excludeAnnotations = vectorArmenian;vectorFonts
+fr255m.resourcePath = $(fr255m.resourcePath);fonts-armenian/260
+fr255s.excludeAnnotations = vectorArmenian;vectorFonts
+fr255s.resourcePath = $(fr255s.resourcePath);fonts-armenian/218
+fr255sm.excludeAnnotations = vectorArmenian;vectorFonts
+fr255sm.resourcePath = $(fr255sm.resourcePath);fonts-armenian/218
+instinct3amoled45mm.excludeAnnotations = vectorArmenian;vectorFonts
+instinct3amoled45mm.resourcePath = $(instinct3amoled45mm.resourcePath);fonts-armenian/390
+instinct3amoled50mm.excludeAnnotations = vectorArmenian;vectorFonts
+instinct3amoled50mm.resourcePath = $(instinct3amoled50mm.resourcePath);fonts-armenian/416
+instinct3solar45mm.excludeAnnotations = vectorArmenian;vectorFonts
+instinct3solar45mm.resourcePath = $(instinct3solar45mm.resourcePath);fonts-armenian/176
