@@ -68,6 +68,13 @@ function categoryBoundaries(logger as Test.Logger) as Boolean {
 }
 
 (:test)
+function placesGaugePointerWithinCategory(logger as Test.Logger) as Boolean {
+    return Calculator.gaugePosition(0) == 0.0 && Calculator.gaugePosition(75) == 1.5
+        && Calculator.gaugePosition(200) == 4.0 && Calculator.gaugePosition(400) == 5.5
+        && Calculator.gaugePosition(900) == 6.0;
+}
+
+(:test)
 function parsesTimeWithOffset(logger as Test.Logger) as Boolean {
     // 00:30 in Yerevan is 20:30 UTC the day before.
     return IsoTime.toEpoch("2027-01-01T00:30:15+04:00") == IsoTime.toEpoch("2026-12-31T20:30:15Z")

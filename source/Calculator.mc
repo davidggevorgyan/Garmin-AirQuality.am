@@ -29,6 +29,14 @@ module Calculator {
         return limits.size();
     }
 
+    // 0.0 ... 6.0: each category takes an equal part of the gauge; 500 is its end.
+    function gaugePosition(aqi as Number) as Float {
+        var limits = [0, 50, 100, 150, 200, 300, 500];
+        var i = category(aqi);
+        var part = (aqi - limits[i]).toFloat() / (limits[i + 1] - limits[i]);
+        return i + (part > 1.0 ? 1.0 : part);
+    }
+
     function compute(readings as Array, now as Number) as Dictionary? {
         var usable = [] as Array;
         for (var i = 0; i < readings.size(); i++) {

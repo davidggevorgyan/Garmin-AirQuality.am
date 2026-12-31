@@ -1,0 +1,59 @@
+# Air quality for Garmin watches
+
+A Connect IQ app showing the air quality near you in Armenia, from [airquality.am](https://airquality.am).
+
+- **Main screen:** a gauge with the AQI, weighted by distance over up to five stations within 2 km.
+- **Details** and **nearby stations** screens.
+- A watch face field (complication), refreshed in the background every 30 minutes.
+- English, Russian and Armenian.
+
+Built for the Forerunner 970 and 965, fēnix 8, 8 Pro, 9 and 9 Pro, and Venu 3.
+The design is in [docs/superpowers/specs](docs/superpowers/specs).
+
+## Build
+
+You need the Connect IQ SDK with the device files, Java, and a developer key kept outside this repository.
+
+```bash
+export PATH=/opt/homebrew/opt/openjdk/bin:$PATH
+SDK="$(cat ~/Library/Application\ Support/Garmin/ConnectIQ/current-sdk.cfg)"
+KEY=~/.garmin-connectiq/developer_key.der
+
+"${SDK}bin/monkeyc" -d fr970 -f monkey.jungle -o bin/fr970.prg -y "$KEY" -l 1
+```
+
+Run it in the simulator:
+
+```bash
+open "${SDK}bin/ConnectIQ.app"
+"${SDK}bin/monkeydo" bin/fr970.prg fr970
+```
+
+Unit tests (`monkeydo` keeps running after the results; stop it with Ctrl+C):
+
+```bash
+"${SDK}bin/monkeyc" -t -d fr970 -f monkey.jungle -o bin/test.prg -y "$KEY" -l 1
+"${SDK}bin/monkeydo" bin/test.prg fr970 -t
+```
+
+To sideload, copy the `.prg` to `GARMIN/Apps` on the watch. The FR970 connects over MTP, so use a tool such as OpenMTP.
+
+## Regenerate data
+
+Station list (`resources/stations.json`):
+
+```bash
+python3 tools/gen_stations.py
+```
+
+Armenian bitmap fonts for Venu 3, which has no Armenian watch font (needs Pillow and
+[Noto Sans Armenian](https://github.com/google/fonts/tree/main/ofl/notosansarmenian)):
+
+```bash
+python3 tools/gen_font.py NotoSansArmenian.ttf
+```
+
+## Credits
+
+- Air quality data: [airquality.am](https://airquality.am).
+- Noto Sans Armenian, under the SIL Open Font License (`OFL.txt` beside the fonts).

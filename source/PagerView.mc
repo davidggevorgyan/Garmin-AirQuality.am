@@ -12,6 +12,12 @@ const ROW_TOP = 78;
 const ROW_HEIGHT = 62;
 
 const CATEGORY_COLORS = [0x00E400, 0xFFE000, 0xFF7E00, 0xD32F2F, 0x8F3F97, 0x7E0023];
+// Lighter shades of the darker colours, readable as text on black.
+const LABEL_COLORS = [0x00E400, 0xFFE000, 0xFF7E00, 0xFF5555, 0xC77DD0, 0xFF5577];
+
+// Degrees counterclockwise from 3 o'clock: the gauge runs clockwise over the top.
+const GAUGE_START = 210;
+const GAUGE_SEGMENT = 40;
 
 function categoryTextColor(category as Number) as Number {
     return category <= 2 ? Graphics.COLOR_BLACK : Graphics.COLOR_WHITE;
@@ -46,8 +52,9 @@ class PagerView extends WatchUi.View {
 
     private function drawMain(dc as Graphics.Dc, result as Dictionary?) as Void {
         var now = Time.now().value();
-        var background = Graphics.COLOR_BLACK;
         var color = 0xAAAAAA;
+        var live = false;
+        var position = null;
         var aqi = "--";
         var title = Text.get(:noData);
         var line1 = "";
@@ -59,8 +66,9 @@ class PagerView extends WatchUi.View {
             var metres = station != null ? station["dist"] : result["maxDist"];
             var stale = Calculator.isStale(time, now);
             var category = Calculator.category(reading["aqi"]);
-            background = stale ? 0x4A4A4F : CATEGORY_COLORS[category];
-            color = stale ? Graphics.COLOR_WHITE : categoryTextColor(category);
+            live = !stale;
+            color = stale ? 0xAAAAAA : LABEL_COLORS[category];
+            position = Calculator.gaugePosition(reading["aqi"]);
             aqi = reading["aqi"].toString();
             title = stale ? Text.get(:oldReading) : Text.category(category);
 
@@ -72,17 +80,46 @@ class PagerView extends WatchUi.View {
             line1 = Text.get(Locator.lastKnown() == null ? :checkGps : :checkPhone);
         }
 
-        dc.setColor(color, background);
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
         dc.clear();
-        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        drawGauge(dc, position, live);
+        dc.setColor(0xAAAAAA, Graphics.COLOR_TRANSPARENT);
         if (station == null && mSession.isUpdating()) {
-            Draw.centered(dc, 45, Text.get(:updating), 24, false, 250);
+            Draw.centered(dc, 92, Text.get(:updating), 24, false, 210);
         }
-        Draw.centered(dc, 148, aqi, 180, true, 380);
-        Draw.centered(dc, 256, title, 44, true, 410);
-        Draw.centered(dc, 312, line1, 28, false, 390);
-        Draw.centered(dc, 354, line2, 24, false, 340);
-        Draw.centered(dc, 412, "airquality.am", 26, true, 220);
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        Draw.centered(dc, 186, aqi, 160, true, 300);
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        Draw.centered(dc, 276, title, 40, true, 360);
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        Draw.centered(dc, 324, line1, 28, false, 290);
+        dc.setColor(0xAAAAAA, Graphics.COLOR_TRANSPARENT);
+        Draw.centered(dc, 362, line2, 24, false, 320);
+        Draw.centered(dc, 414, "airquality.am", 24, true, 220);
+    }
+
+    // One arc segment per category, with a pointer unless there is no value.
+    private function drawGauge(dc as Graphics.Dc, position as Float?, live as Boolean) as Void {
+        var centre = Draw.scale(227);
+        dc.setPenWidth(Draw.scale(22));
+        for (var i = 0; i < CATEGORY_COLORS.size(); i++) {
+            var from = GAUGE_START - i * GAUGE_SEGMENT - 1;
+            dc.setColor(live ? CATEGORY_COLORS[i] : 0x555555, Graphics.COLOR_TRANSPARENT);
+            dc.drawArc(centre, centre, Draw.scale(205), Graphics.ARC_CLOCKWISE,
+                (from + 360) % 360, (from - GAUGE_SEGMENT + 2 + 360) % 360);
+        }
+        dc.setPenWidth(1);
+        if (position == null) {
+            return;
+        }
+        var angle = GAUGE_START - position * GAUGE_SEGMENT;
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon([gaugePoint(angle, 188), gaugePoint(angle + 5, 160), gaugePoint(angle - 5, 160)]);
+    }
+
+    private function gaugePoint(degrees, radius) as Array {
+        var radians = Math.toRadians(degrees);
+        return [Draw.scale(227 + radius * Math.cos(radians)), Draw.scale(227 - radius * Math.sin(radians))];
     }
 
     private function drawDetails(dc as Graphics.Dc, reading as Dictionary?) as Void {

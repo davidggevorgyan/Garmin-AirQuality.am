@@ -42,24 +42,31 @@ lets you spot it.
 
 Swipe up or press Down to move forward. Every screen credits `airquality.am`.
 
-1. **Main:** full-colour background, AQI, category, the district of the closest
-   station used with the station count (for example "Kentron · 3 stations"),
-   the farthest distance used, and the time of the oldest reading used.
+1. **Main:** black background with a gauge like the watch's VO2 max screen: a
+   240° arc with one equal segment per category and a pointer at the AQI (500 and
+   above sits at the end). Inside it: AQI, category in its colour, the district of
+   the closest station used with the station count (for example
+   "Kentron · 3 stations"), the farthest distance used, and the time of the oldest
+   reading used.
 2. **Details:** the closest usable station: name, PM2.5, PM10, temperature and
    humidity. Pressure, wind and UV appear only when reported. Missing values are hidden.
 3. **Nearby:** the five closest usable stations with AQI colour, name and distance.
    Selecting one opens its own main and details screens.
 
-| AQI | Category | Background | Text |
+The segment colour is also the badge colour in the nearby list, with black text up
+to 150 and white above. Category names on the main screen use lighter shades of the
+last three so they stay readable on black.
+
+| AQI | Category | Colour | Name on main screen |
 | --- | --- | --- | --- |
-| 0–50 | Good | `#00E400` | black |
-| 51–100 | Moderate | `#FFE000` | black |
-| 101–150 | Unhealthy for some | `#FF7E00` | black |
-| 151–200 | Unhealthy | `#D32F2F` | white |
-| 201–300 | Very unhealthy | `#8F3F97` | white |
-| 301+ | Hazardous | `#7E0023` | white |
-| Saved result over 2 hours old | Old reading | grey | white |
-| Nothing to show | No data | black | grey |
+| 0–50 | Good | `#00E400` | `#00E400` |
+| 51–100 | Moderate | `#FFE000` | `#FFE000` |
+| 101–150 | Unhealthy for some | `#FF7E00` | `#FF7E00` |
+| 151–200 | Unhealthy | `#D32F2F` | `#FF5555` |
+| 201–300 | Very unhealthy | `#8F3F97` | `#C77DD0` |
+| 301+ | Hazardous | `#7E0023` | `#FF5577` |
+| Saved result over 2 hours old | Old reading | grey arc, with pointer | grey |
+| Nothing to show | No data | grey arc, no pointer | grey |
 
 ## Watch face field
 

@@ -24,7 +24,7 @@ module Text {
             :oldReading => "ՀԻՆ ՏՎՅԱԼ", :noData => "ՏՎՅԱԼ ՉԿԱ", :checkGps => "Ստուգեք GPS-ը",
             :checkPhone => "Ստուգեք հեռախոսը և GPS-ը", :updating => "Թարմացվում է…", :nearby => "Մոտակայքում",
             :temp => "Ջերմ.", :humidity => "Խոնավություն", :pressure => "Ճնշում", :wind => "Քամի",
-            :pm25 => "PM2.5", :pm10 => "PM10", :uv => "ՈՒՄ", :ugm3 => "մկգ/մ³", :hpa => "հՊա",
+            :pm25 => "PM2.5", :pm10 => "PM10", :uv => "ՈՒՄ", :ugm3 => "µg/m³", :hpa => "հՊա",
             :ms => "մ/վ", :km => "կմ", :refresh => "Թարմացնել", :language => "Լեզու",
             :auto => "Ավտոմատ"
         }
