@@ -29,4 +29,8 @@ Keep the phone connected with Garmin Connect running. Open **AQ Spike**, then sw
 | 1. Background | Page 2, after waiting | "done" within 30 s, stations 8/8, agent starts `GarminAirQuality/0.1` |
 | 5. Weather location | Drive across town without opening the app or recording an activity. Within 30 minutes of arriving, open page 3 | The newest coordinates are close to where you are |
 
+## Read the results over USB
+
+The app prints to `GARMIN/Apps/LOGS/SPIKES.TXT`, but only if that file already exists. Create it empty once, then copy it back after testing. `START` without a following `BG` line means a background run was cut off.
+
 The background task runs every 5 minutes here (30 in the real app). Opening the app resets the field to 99.

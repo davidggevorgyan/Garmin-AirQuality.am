@@ -28,6 +28,8 @@ class SpikeService extends System.ServiceDelegate {
             mEntry["comp"] = "sent";
         }
         save();
+        // A START line without a matching BG line means the run was cut off.
+        System.println("START " + mEntry["t"]);
 
         var here = wx != null ? wx : (gps != null ? gps : [40.1776, 44.5126]);
         mIds = Probe.nearest(here[0], here[1], 8);
@@ -59,8 +61,16 @@ class SpikeService extends System.ServiceDelegate {
         } else {
             mEntry["done"] = true;
             save();
+            report();
             Background.exit(null);
         }
+    }
+
+    // Sideloaded apps print to GARMIN/Apps/LOGS, which can be read back over USB.
+    private function report() as Void {
+        System.println("BG " + mEntry["t"] + " ms=" + mEntry["ms"] + " ok=" + mEntry["ok"] + "/" + mEntry["tried"]
+            + " code=" + mEntry["code"] + " comp=" + mEntry["comp"] + " wx=" + mEntry["wx"] + " gps=" + mEntry["gps"]
+            + " ua=" + mEntry["ua"]);
     }
 
     // Saved after every step, so a run killed by the time limit still shows how far it got.

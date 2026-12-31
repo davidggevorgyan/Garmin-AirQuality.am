@@ -38,6 +38,7 @@ class SpikeView extends WatchUi.View {
 
     function onEcho(code as Number, data as Dictionary or String or Null) as Void {
         mAgent = Probe.echoedAgent(code, data);
+        System.println("APP " + Probe.clock() + " ua=" + mAgent);
         WatchUi.requestUpdate();
     }
 
