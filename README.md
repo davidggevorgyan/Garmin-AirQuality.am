@@ -5,6 +5,12 @@ A Connect IQ app showing the air quality near you in Armenia, from [airquality.a
 > **This is an unofficial app.** I don't own airquality.am and I'm not affiliated with or endorsed by it.
 > The air quality data, the airquality.am name and the logo used in the app icon belong to their owners.
 
+| Main (Armenian) | Details (Armenian) | Nearby stations (English) | Language menu |
+|---|---|---|---|
+| ![Gauge showing AQI 32](docs/images/main.png) | ![Pollutant and weather details](docs/images/details.png) | ![List of nearby stations](docs/images/nearby.png) | ![Language menu](docs/images/languages.png) |
+
+Screenshots are from the Forerunner 970 simulator, set to a location far from Armenia, hence the large distances.
+
 - **Main screen:** a gauge with the AQI, weighted by distance over up to five stations within 2 km.
 - **Details** and **nearby stations** screens.
 - A watch face field (complication), refreshed in the background every 30 minutes.
