@@ -1,0 +1,13 @@
+project.manifest = manifest.xml
+
+# Listed so the throwaway spikes app isn't built in.
+base.sourcePath = source
+base.resourcePath = resources
+
+# Venu 3 has no Armenian watch font, so it draws Armenian with a bundled bitmap font.
+base.excludeAnnotations = bitmapArmenian
+
+venu3.excludeAnnotations = vectorArmenian
+venu3.resourcePath = $(venu3.resourcePath);fonts-venu3
+venu3s.excludeAnnotations = vectorArmenian
+venu3s.resourcePath = $(venu3s.resourcePath);fonts-venu3s

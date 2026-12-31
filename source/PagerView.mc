@@ -1,0 +1,171 @@
+import Toybox.Graphics;
+import Toybox.Lang;
+import Toybox.Math;
+import Toybox.Time;
+import Toybox.WatchUi;
+
+const PAGE_MAIN = 0;
+const PAGE_DETAILS = 1;
+const PAGE_NEARBY = 2;
+
+const ROW_TOP = 78;
+const ROW_HEIGHT = 62;
+
+const CATEGORY_COLORS = [0x00E400, 0xFFE000, 0xFF7E00, 0xD32F2F, 0x8F3F97, 0x7E0023];
+
+function categoryTextColor(category as Number) as Number {
+    return category <= 2 ? Graphics.COLOR_BLACK : Graphics.COLOR_WHITE;
+}
+
+// Main, details and nearby pages; with a station, only that station's main and details.
+class PagerView extends WatchUi.View {
+    var page = PAGE_MAIN;
+    var station as Dictionary?;
+    private var mSession;
+
+    function initialize(session, selected as Dictionary?) {
+        View.initialize();
+        mSession = session;
+        station = selected;
+    }
+
+    function pageCount() as Number {
+        return station == null ? 3 : 2;
+    }
+
+    function onUpdate(dc as Graphics.Dc) as Void {
+        var result = Store.result();
+        if (page == PAGE_DETAILS) {
+            drawDetails(dc, station != null ? station : (result == null ? null : result["near"][0]));
+        } else if (page == PAGE_NEARBY) {
+            drawNearby(dc, result == null ? [] : result["near"]);
+        } else {
+            drawMain(dc, result);
+        }
+    }
+
+    private function drawMain(dc as Graphics.Dc, result as Dictionary?) as Void {
+        var now = Time.now().value();
+        var background = Graphics.COLOR_BLACK;
+        var color = 0xAAAAAA;
+        var aqi = "--";
+        var title = Text.get(:noData);
+        var line1 = "";
+        var line2 = "";
+        var reading = station != null ? station : result;
+
+        if (reading != null) {
+            var time = station != null ? station["time"] : result["oldest"];
+            var metres = station != null ? station["dist"] : result["maxDist"];
+            var stale = Calculator.isStale(time, now);
+            var category = Calculator.category(reading["aqi"]);
+            background = stale ? 0x4A4A4F : CATEGORY_COLORS[category];
+            color = stale ? Graphics.COLOR_WHITE : categoryTextColor(category);
+            aqi = reading["aqi"].toString();
+            title = stale ? Text.get(:oldReading) : Text.category(category);
+
+            var named = station != null ? station["name"] : result["fallback"];
+            line1 = named != null ? named : result["district"] + " · " + Text.stations(result["count"]);
+            var distance = named != null || stale ? Text.distance(metres) : Text.within(metres);
+            line2 = distance + " · " + (stale ? Text.hoursAgo(now - time) : Text.clock(time));
+        } else if (!mSession.isUpdating()) {
+            line1 = Text.get(Locator.lastKnown() == null ? :checkGps : :checkPhone);
+        }
+
+        dc.setColor(color, background);
+        dc.clear();
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        if (station == null && mSession.isUpdating()) {
+            Draw.centered(dc, 45, Text.get(:updating), 24, false, 250);
+        }
+        Draw.centered(dc, 148, aqi, 180, true, 380);
+        Draw.centered(dc, 256, title, 44, true, 410);
+        Draw.centered(dc, 312, line1, 28, false, 390);
+        Draw.centered(dc, 354, line2, 24, false, 340);
+        Draw.centered(dc, 412, "airquality.am", 26, true, 220);
+    }
+
+    private function drawDetails(dc as Graphics.Dc, reading as Dictionary?) as Void {
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+        dc.clear();
+        dc.setColor(0xAAAAAA, Graphics.COLOR_TRANSPARENT);
+        Draw.centered(dc, 415, "airquality.am", 22, false, 220);
+        if (reading == null) {
+            Draw.centered(dc, 227, Text.get(:noData), 36, true, 380);
+            return;
+        }
+        Draw.centered(dc, 58, reading["name"], 28, false, 280);
+
+        var rows = detailRows(reading);
+        if (rows.size() == 0) {
+            return;
+        }
+        var step = rows.size() > 1 ? 264 / (rows.size() - 1) : 0;
+        step = step > 62 ? 62 : step;
+        for (var i = 0; i < rows.size(); i++) {
+            var y = 108 + i * step;
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            Draw.text(dc, 66, y, rows[i][0], 30, false, Graphics.TEXT_JUSTIFY_LEFT, 160);
+            Draw.text(dc, 388, y, rows[i][1], 30, false, Graphics.TEXT_JUSTIFY_RIGHT, 160);
+            if (i < rows.size() - 1) {
+                dc.setColor(0x555555, Graphics.COLOR_TRANSPARENT);
+                dc.drawLine(Draw.scale(66), Draw.scale(y + step / 2), Draw.scale(388), Draw.scale(y + step / 2));
+            }
+        }
+    }
+
+    // Values a station doesn't report are left out.
+    private function detailRows(reading as Dictionary) as Array {
+        var rows = [];
+        if (reading["pm25"] != null) {
+            rows.add([Text.get(:pm25), whole(reading["pm25"]) + " " + Text.get(:ugm3)]);
+        }
+        if (reading["pm10"] != null) {
+            rows.add([Text.get(:pm10), whole(reading["pm10"]) + " " + Text.get(:ugm3)]);
+        }
+        if (reading["temp"] != null) {
+            rows.add([Text.get(:temp), whole(reading["temp"]) + " °C"]);
+        }
+        if (reading["hum"] != null) {
+            rows.add([Text.get(:humidity), whole(reading["hum"]) + "%"]);
+        }
+        if (reading["pres"] != null) {
+            rows.add([Text.get(:pressure), whole(reading["pres"] / 100.0) + " " + Text.get(:hpa)]);
+        }
+        if (reading["wind"] != null) {
+            var direction = reading["windDir"] == null ? "" : " " + reading["windDir"];
+            rows.add([Text.get(:wind), reading["wind"].format("%.1f") + " " + Text.get(:ms) + direction]);
+        }
+        if (reading["uv"] != null) {
+            rows.add([Text.get(:uv), whole(reading["uv"])]);
+        }
+        return rows;
+    }
+
+    private function whole(value) as String {
+        return Math.round(value).toNumber().toString();
+    }
+
+    private function drawNearby(dc as Graphics.Dc, near as Array) as Void {
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+        dc.clear();
+        dc.setColor(0xAAAAAA, Graphics.COLOR_TRANSPARENT);
+        Draw.centered(dc, 46, Text.get(:nearby), 28, false, 240);
+        Draw.centered(dc, 420, "airquality.am", 20, false, 200);
+        if (near.size() == 0) {
+            Draw.centered(dc, 227, Text.get(:noData), 36, true, 380);
+        }
+        for (var i = 0; i < near.size(); i++) {
+            var top = ROW_TOP + i * ROW_HEIGHT;
+            var category = Calculator.category(near[i]["aqi"]);
+            dc.setColor(CATEGORY_COLORS[category], Graphics.COLOR_TRANSPARENT);
+            dc.fillRoundedRectangle(Draw.scale(58), Draw.scale(top + 4), Draw.scale(78), Draw.scale(50), Draw.scale(12));
+            dc.setColor(categoryTextColor(category), Graphics.COLOR_TRANSPARENT);
+            Draw.text(dc, 97, top + 29, near[i]["aqi"].toString(), 30, true, Graphics.TEXT_JUSTIFY_CENTER, 74);
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            Draw.text(dc, 150, top + 17, near[i]["name"], 26, false, Graphics.TEXT_JUSTIFY_LEFT, 260);
+            dc.setColor(0xAAAAAA, Graphics.COLOR_TRANSPARENT);
+            Draw.text(dc, 150, top + 44, Text.distance(near[i]["dist"]), 20, false, Graphics.TEXT_JUSTIFY_LEFT, 240);
+        }
+    }
+}
