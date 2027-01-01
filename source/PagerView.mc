@@ -95,11 +95,19 @@ class PagerView extends WatchUi.View {
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         Draw.centered(dc, 186, aqi, 160, true, 300);
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        Draw.centered(dc, 276, title, 40, true, 360);
+        var lines = Text.lines(title);
+        var shift = 0;
+        if (lines.size() == 1) {
+            Draw.centered(dc, 276, title, 40, true, 360);
+        } else {
+            shift = 10;
+            Draw.centered(dc, 264, lines[0], 32, true, 360);
+            Draw.centered(dc, 298, lines[1], 32, true, 360);
+        }
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        Draw.centered(dc, 324, line1, 28, false, 320);
+        Draw.centered(dc, 324 + shift, line1, 28, false, 320);
         dc.setColor(0xAAAAAA, Graphics.COLOR_TRANSPARENT);
-        Draw.centered(dc, 362, line2, 24, false, 330);
+        Draw.centered(dc, 362 + shift, line2, 24, false, 330);
         Draw.centered(dc, 414, "airquality.am", 24, true, 220);
     }
 

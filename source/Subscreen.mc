@@ -15,7 +15,10 @@ module Subscreen {
         write(dc, 62, 30, updating ? Text.get(:updating) : "AQI", 92);
         gauge(dc, position);
 
-        var lines = wrap(dc, title, 164);
+        var lines = Text.lines(title);
+        if (lines.size() == 1) {
+            lines = wrap(dc, title, 164);
+        }
         if (lines.size() == 1) {
             write(dc, 88, 82, title, 164);
         } else {

@@ -31,9 +31,12 @@ module Text {
     };
 
     const CATEGORIES = {
-        "en" => ["GOOD", "MODERATE", "UNHEALTHY FOR SOME", "UNHEALTHY", "VERY UNHEALTHY", "HAZARDOUS"],
-        "ru" => ["ХОРОШИЙ", "УМЕРЕННЫЙ", "ВРЕДНЫЙ ДЛЯ НЕКОТОРЫХ", "ВРЕДНЫЙ", "ОЧЕНЬ ВРЕДНЫЙ", "ОПАСНЫЙ"],
-        "hy" => ["ԼԱՎ", "ՉԱՓԱՎՈՐ", "ԱՆԱՌՈՂՋ ՈՐՈՇՆԵՐԻ ՀԱՄԱՐ", "ԱՆԱՌՈՂՋ", "ՇԱՏ ԱՆԱՌՈՂՋ", "ՎՏԱՆԳԱՎՈՐ"]
+        "en" => ["GOOD", "MODERATE", "UNHEALTHY FOR\nSENSITIVE GROUPS", "UNHEALTHY", "VERY UNHEALTHY",
+            "HAZARDOUS"],
+        "ru" => ["ХОРОШИЙ", "УМЕРЕННЫЙ", "ВРЕДНЫЙ ДЛЯ\nЧУВСТВИТЕЛЬНЫХ", "ВРЕДНЫЙ", "ОЧЕНЬ ВРЕДНЫЙ",
+            "ОПАСНЫЙ"],
+        "hy" => ["ԼԱՎ", "ՉԱՓԱՎՈՐ", "ԱՆԱՌՈՂՋ ԶԳԱՅՈՒՆ\nՄԱՐԴԿԱՆՑ ՀԱՄԱՐ", "ԱՆԱՌՈՂՋ", "ՇԱՏ ԱՆԱՌՈՂՋ",
+            "ՎՏԱՆԳԱՎՈՐ"]
     };
 
     function get(key as Symbol) as String {
@@ -42,6 +45,12 @@ module Text {
 
     function category(index as Number) as String {
         return CATEGORIES[Store.locale()][index];
+    }
+
+    // The longest category names come with a line break.
+    function lines(value as String) as Array {
+        var at = value.find("\n");
+        return at == null ? [value] : [value.substring(0, at), value.substring(at + 1, value.length())];
     }
 
     function stations(count as Number) as String {

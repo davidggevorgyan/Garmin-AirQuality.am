@@ -74,7 +74,7 @@ last three so they stay readable on black.
 | --- | --- | --- | --- |
 | 0–50 | Good | `#00E400` | `#00E400` |
 | 51–100 | Moderate | `#FFE000` | `#FFE000` |
-| 101–150 | Unhealthy for some | `#FF7E00` | `#FF7E00` |
+| 101–150 | Unhealthy for sensitive groups | `#FF7E00` | `#FF7E00` |
 | 151–200 | Unhealthy | `#D32F2F` | `#FF5555` |
 | 201–300 | Very unhealthy | `#8F3F97` | `#C77DD0` |
 | 301+ | Hazardous | `#7E0023` | `#FF5577` |
