@@ -1,6 +1,7 @@
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
+import Toybox.System;
 import Toybox.Time;
 import Toybox.WatchUi;
 
@@ -21,6 +22,11 @@ const GAUGE_SEGMENT = 40;
 
 function categoryTextColor(category as Number) as Number {
     return category <= 2 ? Graphics.COLOR_BLACK : Graphics.COLOR_WHITE;
+}
+
+// The only 208 px watch, the Forerunner 55, shows 8 colours: no grey, orange or maroon.
+function eightColours() as Boolean {
+    return System.getDeviceSettings().screenWidth == 208;
 }
 
 // Main, details and nearby pages; with a station, only that station's main and details.
@@ -47,6 +53,10 @@ class PagerView extends WatchUi.View {
             drawNearby(dc, result == null ? [] : result["near"]);
         } else {
             drawMain(dc, result);
+        }
+        // The subscreen layout has no room below the credit.
+        if (Subscreen.window() == null) {
+            drawDots(dc);
         }
     }
 
@@ -117,9 +127,22 @@ class PagerView extends WatchUi.View {
         dc.setPenWidth(Draw.scale(22));
         for (var i = 0; i < CATEGORY_COLORS.size(); i++) {
             var from = GAUGE_START - i * GAUGE_SEGMENT - 1;
-            dc.setColor(live ? CATEGORY_COLORS[i] : 0x555555, Graphics.COLOR_TRANSPARENT);
-            dc.drawArc(centre, centre, Draw.scale(205), Graphics.ARC_CLOCKWISE,
-                (from + 360) % 360, (from - GAUGE_SEGMENT + 2 + 360) % 360);
+            var to = from - GAUGE_SEGMENT + 2;
+            var color = live ? CATEGORY_COLORS[i] : (eightColours() ? 0xFFFFFF : 0x555555);
+            var stripe = null;
+            // Orange would look red and maroon black, so stripe them to tell them apart.
+            if (live && eightColours() && (i == 2 || i == 5)) {
+                color = 0xFF0000;
+                stripe = i == 2 ? 0xFFFF00 : 0x000000;
+            }
+            dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+            drawGaugeArc(dc, centre, from, to);
+            if (stripe != null) {
+                dc.setColor(stripe, Graphics.COLOR_TRANSPARENT);
+                for (var start = from - 4; start - 4 > to; start -= 8) {
+                    drawGaugeArc(dc, centre, start, start - 4);
+                }
+            }
         }
         dc.setPenWidth(1);
         if (position == null) {
@@ -128,6 +151,25 @@ class PagerView extends WatchUi.View {
         var angle = GAUGE_START - position * GAUGE_SEGMENT;
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.fillPolygon([gaugePoint(angle, 188), gaugePoint(angle + 5, 160), gaugePoint(angle - 5, 160)]);
+    }
+
+    private function drawGaugeArc(dc as Graphics.Dc, centre, from, to) as Void {
+        dc.drawArc(centre, centre, Draw.scale(205), Graphics.ARC_CLOCKWISE, (from + 360) % 360, (to + 360) % 360);
+    }
+
+    // Shows which page is open.
+    private function drawDots(dc as Graphics.Dc) as Void {
+        var count = pageCount();
+        for (var i = 0; i < count; i++) {
+            var x = Draw.scale(227 + (2 * i - count + 1) * 11);
+            dc.setColor(i == page || eightColours() ? Graphics.COLOR_WHITE : 0x555555, Graphics.COLOR_TRANSPARENT);
+            if (i != page && eightColours()) {
+                // There is no grey, so the other pages are outlines.
+                dc.drawCircle(x, Draw.scale(440), Draw.scale(6));
+            } else {
+                dc.fillCircle(x, Draw.scale(440), Draw.scale(i == page ? 7 : 5));
+            }
+        }
     }
 
     private function gaugePoint(degrees, radius) as Array {
@@ -222,7 +264,7 @@ class PagerView extends WatchUi.View {
         for (var i = 0; i < near.size(); i++) {
             var top = ROW_TOP + i * ROW_HEIGHT;
             var category = Calculator.category(near[i]["aqi"]);
-            dc.setColor(CATEGORY_COLORS[category], Graphics.COLOR_TRANSPARENT);
+            dc.setColor(category == 5 && eightColours() ? 0xFF0000 : CATEGORY_COLORS[category], Graphics.COLOR_TRANSPARENT);
             dc.fillRoundedRectangle(Draw.scale(58), Draw.scale(top + 4), Draw.scale(78), Draw.scale(50), Draw.scale(12));
             dc.setColor(categoryTextColor(category), Graphics.COLOR_TRANSPARENT);
             Draw.text(dc, 97, top + 29, near[i]["aqi"].toString(), 30, true, Graphics.TEXT_JUSTIFY_CENTER, 74);

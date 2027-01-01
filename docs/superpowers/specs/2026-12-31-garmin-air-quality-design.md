@@ -54,6 +54,7 @@ lets you spot it.
 ## Screens
 
 Swipe up or press Down to move forward. Every screen credits `airquality.am`.
+Dots at the bottom show which page is open (not on Instinct's subscreen layout).
 
 1. **Main:** black background with a gauge like the watch's VO2 max screen: a
    240° arc with one equal segment per category and a pointer at the AQI (500 and

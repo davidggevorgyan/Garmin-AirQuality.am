@@ -26,13 +26,19 @@ SHEET_WIDTH = 512
 def render(ttf, size, weight, folder, name, smooth):
     font = ImageFont.truetype(ttf, size)
     font.set_variation_by_name(weight)
-    missing = font.getmask(chr(0x10FFFF)).getbbox(), font.getlength(chr(0x10FFFF))
+
+    # Compare pixels too: at small sizes a real letter can be as big as the "missing" box.
+    def shape(char):
+        mask = font.getmask(char)
+        return mask.size, bytes(mask), font.getlength(char)
+
+    missing = shape(chr(0x10FFFF))
     ascent, descent = font.getmetrics()
 
     glyphs, x, y, row = [], 0, 0, 0
     for code in CHARACTERS:
         char = chr(code)
-        if code != 0x20 and (font.getmask(char).getbbox(), font.getlength(char)) == missing:
+        if code != 0x20 and shape(char) == missing:
             continue
         left, top, right, bottom = font.getbbox(char)
         width, height = max(right - left, 1), max(bottom - top, 1)
