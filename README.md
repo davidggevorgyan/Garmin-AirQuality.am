@@ -30,7 +30,8 @@ tried on a real watch; the others are only built or run in the simulator.
 - On watches that give background tasks only 32 KB, details such as PM2.5 and temperature
   appear only after the app itself refreshes.
 
-The design is in [docs/superpowers/specs](docs/superpowers/specs).
+The design is in [docs/superpowers/specs](docs/superpowers/specs). What the app sends and
+stores is in the [privacy notice](PRIVACY.md).
 
 ## Build
 
@@ -79,6 +80,12 @@ App icon (`resources/drawables/icon.svg`), made from the airquality.am logo:
 
 ```bash
 python3 tools/gen_icon.py
+```
+
+Connect IQ Store icon and banner in `store/`, next to the listing text (needs Pillow, macOS):
+
+```bash
+python3 tools/gen_store.py
 ```
 
 ## Credits

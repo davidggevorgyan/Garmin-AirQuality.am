@@ -1,0 +1,24 @@
+Air quality near you in Armenia, on your watch.
+
+UNOFFICIAL APP. It is not made, owned or endorsed by airquality.am. The data comes from airquality.am.
+
+FEATURES
+• Air quality index (AQI) on a colour gauge, combined from up to five nearby monitoring stations
+• PM2.5, PM10 and weather details
+• List of nearby stations
+• Watch face field on supported watches, updated in the background
+• English, Russian and Armenian
+
+GOOD TO KNOW
+• Covers Armenia only.
+• Needs your phone connected, with Garmin Connect and internet access.
+• Readings can be delayed, wrong or missing. This is not medical advice and not a safety device.
+• No watch face field on: fēnix 6 series, Forerunner 55, 245, 645, 745, 935 and 945.
+• On some older watches, details such as PM2.5 and temperature appear only after you open the app.
+
+PRIVACY
+Your coordinates are not sent anywhere, but the stations requested from airquality.am show roughly where you are. Full notice:
+https://github.com/davidggevorgyan/Garmin-AirQuality.am/blob/main/PRIVACY.md
+
+Source code and problem reports:
+https://github.com/davidggevorgyan/Garmin-AirQuality.am
