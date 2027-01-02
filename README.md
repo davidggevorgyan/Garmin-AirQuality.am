@@ -7,7 +7,7 @@ A Connect IQ app showing the air quality near you in Armenia, from [airquality.a
 
 | Main | Main (Armenian) | Details | Nearby stations | Language menu |
 |---|---|---|---|---|
-| ![Gauge showing AQI 138, in English](docs/images/main-en.png) | ![Gauge showing AQI 138, in Armenian](docs/images/main.png) | ![Pollutant and weather details](docs/images/details.png) | ![List of nearby stations](docs/images/nearby.png) | ![Language menu](docs/images/languages.png) |
+| ![Gauge showing AQI 94, in English](docs/images/main-en.png) | ![Gauge showing AQI 94, in Armenian](docs/images/main.png) | ![Pollutant and weather details](docs/images/details.png) | ![List of nearby stations](docs/images/nearby.png) | ![Language menu](docs/images/languages.png) |
 
 Screenshots are from the Forerunner 970 simulator, set to central Yerevan.
 
