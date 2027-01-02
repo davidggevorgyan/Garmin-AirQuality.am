@@ -32,12 +32,23 @@ module Subscreen {
 
     function details(dc as Graphics.Dc, aqi as String, name as String, rows as Array) as Void {
         begin(dc, aqi);
-        write(dc, 62, 22, "airquality.am", 90);
-        write(dc, 60, 44, name, 100);
+        write(dc, 58, 20, "airquality.am", 100);
+        var lines = wrap(dc, name, 90);
+        if (lines.size() == 1) {
+            write(dc, 60, 47, name, 90);
+        } else {
+            write(dc, 60, 39, lines[0], 90);
+            write(dc, 60, 56, lines[1], 90);
+        }
+        var step = rows.size() > 1 ? 86 / (rows.size() - 1) : 0;
+        step = step > 18 ? 18 : step;
         for (var i = 0; i < rows.size(); i++) {
-            var y = 70 + i * 15;
-            left(dc, 14, y, rows[i][0], 72);
-            Draw.line(dc, 162, y, rows[i][1], 16, 12, false, Graphics.TEXT_JUSTIFY_RIGHT, 74);
+            var y = 78 + i * step;
+            var value = rows[i][1];
+            // The label gets whatever the value leaves free.
+            var taken = dc.getTextWidthInPixels(value, Draw.font(value, 16, false));
+            left(dc, 14, y, rows[i][0], 142 - taken);
+            Draw.line(dc, 162, y, value, 16, 12, false, Graphics.TEXT_JUSTIFY_RIGHT, 100);
         }
     }
 
@@ -58,6 +69,8 @@ module Subscreen {
     function begin(dc as Graphics.Dc, aqi as String) as Void {
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
         dc.clear();
+        // An opaque background would cut off the line above.
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         var circle = window();
         dc.drawText(circle.x + circle.width / 2, circle.y + circle.height / 2, Graphics.FONT_NUMBER_MILD,
             aqi, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);

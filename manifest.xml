@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
-    <iq:application entry="AirQualityApp" id="c12c8febab924dda8efc4c39b15fe2ae" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.1.0" name="@Strings.AppName" type="watch-app" version="1.0.0">
+    <iq:application entry="AirQualityApp" id="c12c8febab924dda8efc4c39b15fe2ae" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.1.0" name="@Strings.AppName" type="watch-app" version="1.1.0">
         <iq:products>
             <iq:product id="fr970"/>
             <iq:product id="fr965"/>

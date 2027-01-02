@@ -5,7 +5,7 @@ import Toybox.System;
 // The only place that makes web requests, so none can leave out the User-Agent.
 (:background)
 module Api {
-    const VERSION = "1.0";
+    const VERSION = "1.1";
 
     const MODELS = {
         "006-B4565-00" => "fr970",
