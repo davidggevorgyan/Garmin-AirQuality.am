@@ -32,7 +32,8 @@ module Subscreen {
 
     function details(dc as Graphics.Dc, aqi as String, name as String, rows as Array) as Void {
         begin(dc, aqi);
-        write(dc, 58, 20, "airquality.am", 100);
+        // The top corner and the window leave no room up there for the credit.
+        write(dc, 88, 161, "airquality.am", 110);
         var lines = wrap(dc, name, 90);
         if (lines.size() == 1) {
             write(dc, 60, 47, name, 90);
@@ -40,10 +41,15 @@ module Subscreen {
             write(dc, 60, 39, lines[0], 90);
             write(dc, 60, 56, lines[1], 90);
         }
-        var step = rows.size() > 1 ? 86 / (rows.size() - 1) : 0;
+        if (rows.size() == 0) {
+            write(dc, 88, 100, Text.get(:noData), 160);
+        }
+        // Only five rows fit above the credit; wind and UV come last.
+        var count = rows.size() > 5 ? 5 : rows.size();
+        var step = count > 1 ? 66 / (count - 1) : 0;
         step = step > 18 ? 18 : step;
-        for (var i = 0; i < rows.size(); i++) {
-            var y = 78 + i * step;
+        for (var i = 0; i < count; i++) {
+            var y = 77 + i * step;
             var value = rows[i][1];
             // The label gets whatever the value leaves free.
             var taken = dc.getTextWidthInPixels(value, Draw.font(value, 16, false));
@@ -55,7 +61,7 @@ module Subscreen {
     function nearby(dc as Graphics.Dc, near as Array) as Void {
         begin(dc, near.size() == 0 ? "--" : near[0]["aqi"].toString());
         write(dc, 62, 24, Text.get(:nearby), 92);
-        write(dc, 62, 46, "airquality.am", 96);
+        write(dc, 55, 46, "airquality.am", 96);
         if (near.size() == 0) {
             write(dc, 88, 100, Text.get(:noData), 160);
         }
@@ -100,6 +106,10 @@ module Subscreen {
 
     // Splits a line that is too wide at the space nearest its middle.
     function wrap(dc as Graphics.Dc, value as String, width) as Array {
+        if (dc.getTextWidthInPixels(value, Draw.font(value, 16, false)) <= width) {
+            return [value];
+        }
+        value = Text.shorten(value);
         if (dc.getTextWidthInPixels(value, Draw.font(value, 16, false)) <= width) {
             return [value];
         }

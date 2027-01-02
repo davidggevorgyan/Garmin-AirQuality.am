@@ -83,6 +83,15 @@ function parsesTimeWithOffset(logger as Test.Logger) as Boolean {
 }
 
 (:test)
+function shortensOnlyTheWordStreet(logger as Test.Logger) as Boolean {
+    return Text.shorten("Sevak Street").equals("Sevak Str.")
+        && Text.shorten("Улица Абовяна 5").equals("Ул. Абовяна 5")
+        && Text.shorten("Սևակի փողոց, 5").equals("Սևակի փ., 5")
+        && Text.shorten("Սևակի փողոցի մոտ").equals("Սևակի փ. մոտ")
+        && Text.shorten("Streetwise").equals("Streetwise");
+}
+
+(:test)
 function fieldShowsDashesWhenOld(logger as Test.Logger) as Boolean {
     var result = { "aqi" => 42, "oldest" => NOW - 7200 };
     return Publisher.value(result, NOW) == 42

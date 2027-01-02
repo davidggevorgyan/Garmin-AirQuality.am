@@ -24,6 +24,9 @@ class Row extends WatchUi.CustomMenuItem {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         var font = Draw.font(mText, Draw.scale(isFocused() ? 36 : 30), isFocused());
         var label = mText;
+        if (dc.getTextWidthInPixels(label, font) > dc.getWidth() * 0.8) {
+            label = Text.shorten(label);
+        }
         while (label.length() > 1 && dc.getTextWidthInPixels(label, font) > dc.getWidth() * 0.8) {
             label = label.substring(0, label.length() - 1);
         }

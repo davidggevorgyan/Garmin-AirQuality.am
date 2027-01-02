@@ -79,6 +79,9 @@ module Draw {
     // Like text, but in screen pixels.
     function line(dc as Graphics.Dc, x, y, value as String, pixels, smallest, bold as Boolean, justify, limit) as Void {
         var chosen = font(value, pixels, bold);
+        if (dc.getTextWidthInPixels(value, chosen) > limit) {
+            value = Text.shorten(value);
+        }
         while (pixels > smallest && dc.getTextWidthInPixels(value, chosen) > limit) {
             pixels -= 2;
             chosen = font(value, pixels, bold);

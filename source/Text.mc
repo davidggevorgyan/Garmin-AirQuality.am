@@ -47,6 +47,24 @@ module Text {
         return CATEGORIES[Store.locale()][index];
     }
 
+    // "Street" takes too much room on a watch. Only the whole word is shortened.
+    function shorten(value as String) as String {
+        var words = [["Street", "Str."], ["street", "str."], ["Улица", "Ул."], ["улица", "ул."],
+            ["փողոցի", "փ."], ["փողոց", "փ."]];
+        for (var i = 0; i < words.size(); i++) {
+            var at = value.find(words[i][0]);
+            if (at == null) {
+                continue;
+            }
+            var end = at + words[i][0].length();
+            var after = end == value.length() ? " " : value.substring(end, end + 1);
+            if (after.equals(" ") || after.equals(",")) {
+                return value.substring(0, at) + words[i][1] + value.substring(end, value.length());
+            }
+        }
+        return value;
+    }
+
     // The longest category names come with a line break.
     function lines(value as String) as Array {
         var at = value.find("\n");

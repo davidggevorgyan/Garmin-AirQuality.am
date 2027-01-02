@@ -180,7 +180,7 @@ class PagerView extends WatchUi.View {
     private function drawDetails(dc as Graphics.Dc, reading as Dictionary?) as Void {
         if (Subscreen.window() != null) {
             if (reading == null) {
-                Subscreen.details(dc, "--", Text.get(:noData), []);
+                Subscreen.details(dc, "--", "", []);
             } else {
                 Subscreen.details(dc, reading["aqi"].toString(), reading["name"], detailRows(reading));
             }
@@ -198,6 +198,7 @@ class PagerView extends WatchUi.View {
 
         var rows = detailRows(reading);
         if (rows.size() == 0) {
+            Draw.centered(dc, 227, Text.get(:noData), 36, true, 380);
             return;
         }
         var step = rows.size() > 1 ? 264 / (rows.size() - 1) : 0;

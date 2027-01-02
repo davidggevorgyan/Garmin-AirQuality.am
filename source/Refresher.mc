@@ -46,13 +46,15 @@ class Refresher {
     function onStation(code as Number, data as Dictionary or String or Null) as Void {
         if (code == 200 && data instanceof Dictionary) {
             var reading = parse(data, mIds[mNext - 1][1]);
-            if (System.getSystemStats().totalMemory < SMALL_MEMORY) {
+            var usable = Calculator.isUsable(reading, Time.now().value());
+            // Stations come closest first, so the first usable one is on the details page.
+            if (System.getSystemStats().totalMemory < SMALL_MEMORY && !(usable && mUsable == 0)) {
                 for (var i = 0; i < DETAILS.size(); i++) {
                     reading.remove(DETAILS[i]);
                 }
             }
             mReadings.add(reading);
-            if (Calculator.isUsable(reading, Time.now().value())) {
+            if (usable) {
                 mUsable++;
             }
         }

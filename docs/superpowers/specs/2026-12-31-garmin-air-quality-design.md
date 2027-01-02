@@ -33,7 +33,7 @@ swipes they have. Watches without scalable fonts use the fixed system fonts.
 
 Fenix 6 and Forerunner 55, 245, 645, 745, 935 and 945 have no watch face field.
 Fenix 6, Forerunner 55, 245, 645, 935 and Instinct 3 Solar give background tasks
-only 32 KB, so results saved in the background there have no detail values.
+only 32 KB, so a background refresh there keeps detail values for the closest station only.
 
 The FR970 is the only one you can test on a real watch; the others are checked in
 the simulator.

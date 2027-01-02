@@ -27,8 +27,10 @@ The exact model ids are in [manifest.xml](manifest.xml). Only the Forerunner 970
 tried on a real watch; the others are only built or run in the simulator.
 
 - fēnix 6 and Forerunner 55, 245, 645, 745, 935 and 945 have no watch face field.
-- On watches that give background tasks only 32 KB, details such as PM2.5 and temperature
-  appear only after the app itself refreshes.
+- On watches that give background tasks only 32 KB, a background refresh keeps details such as
+  PM2.5 and temperature for the closest station only.
+- Instinct Solar's details page has room for five values, so wind and UV are left out there.
+- "Street" is shortened (str., ул., փ.) when a station name doesn't fit.
 
 The design is in [docs/superpowers/specs](docs/superpowers/specs). What the app sends and
 stores is in the [privacy notice](PRIVACY.md).
